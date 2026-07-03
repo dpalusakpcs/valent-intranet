@@ -1454,6 +1454,41 @@
   body.light-mode .commodity-tile:hover { border-color: #D0CBC2; }
 
   /* ─── COMPANY CALENDAR ─── */
+  .resource-item.sp-doc {
+    cursor: pointer;
+    transition: background 0.2s, padding-left 0.2s;
+    position: relative;
+  }
+
+  .resource-item.sp-doc:hover {
+    background: rgba(201,169,110,0.06);
+    padding-left: 0.5rem;
+  }
+
+  .sp-doc-badge {
+    font-size: 0.55rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 0.1rem 0.4rem;
+    border-radius: 3px;
+    background: rgba(201,169,110,0.1);
+    color: var(--accent-primary);
+    margin-left: auto;
+    flex-shrink: 0;
+  }
+
+  .resource-item.sp-doc.loading .sp-doc-badge {
+    background: rgba(201,169,110,0.2);
+    animation: pulse 1s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  /* ─── CALENDAR STYLES ─── */
   .cal-grid {
     display: grid;
     grid-template-columns: repeat(7, 1fr);
@@ -2102,15 +2137,14 @@
     </div>
     <div class="dept-content-grid">
       <div class="card">
-        <div class="card-header"><h3 style="font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;">HR Resources</h3></div>
+        <div class="card-header"><h3 style="font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;">HR Documents</h3></div>
         <div class="card-body">
           <ul class="resource-list">
-            <li class="resource-item"><div class="resource-icon icon-hr">📄</div>Employee Handbook</li>
-            <li class="resource-item"><div class="resource-icon icon-hr">🏥</div>Benefits Guide 2026</li>
-            <li class="resource-item"><div class="resource-icon icon-hr">📝</div>PTO Request Form</li>
-            <li class="resource-item"><div class="resource-icon icon-hr">🎓</div>Training Calendar</li>
-            <li class="resource-item"><div class="resource-icon icon-hr">🤝</div>New Hire Onboarding Checklist</li>
-            <li class="resource-item"><div class="resource-icon icon-hr">📊</div>Performance Review Templates</li>
+            <li class="resource-item sp-doc" onclick="spOpenDoc('HR','Password Policy.pdf')"><div class="resource-icon icon-hr">🔑</div>Password Policy<span class="sp-doc-badge">SharePoint</span></li>
+            <li class="resource-item sp-doc" onclick="spOpenDoc('HR','Employee Handbook 2026.pdf')"><div class="resource-icon icon-hr">📄</div>Employee Handbook 2026<span class="sp-doc-badge">SharePoint</span></li>
+            <li class="resource-item sp-doc" onclick="spOpenDoc('HR','PTO Policy.pdf')"><div class="resource-icon icon-hr">🏖️</div>PTO Policy<span class="sp-doc-badge">SharePoint</span></li>
+            <li class="resource-item sp-doc" onclick="spOpenDoc('HR','Remote Work Policy.pdf')"><div class="resource-icon icon-hr">🏠</div>Remote Work Policy<span class="sp-doc-badge">SharePoint</span></li>
+            <li class="resource-item sp-doc" onclick="spOpenDoc('HR','Benefits Summary.pdf')"><div class="resource-icon icon-hr">🏥</div>Benefits Summary<span class="sp-doc-badge">SharePoint</span></li>
           </ul>
         </div>
       </div>
@@ -2153,15 +2187,14 @@
     </div>
     <div class="dept-content-grid">
       <div class="card">
-        <div class="card-header"><h3 style="font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;">Compliance Resources</h3></div>
+        <div class="card-header"><h3 style="font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;">Compliance Documents</h3></div>
         <div class="card-body">
           <ul class="resource-list">
-            <li class="resource-item"><div class="resource-icon icon-compliance">📋</div>Code of Conduct</li>
-            <li class="resource-item"><div class="resource-icon icon-compliance">🔒</div>Data Privacy Policy</li>
-            <li class="resource-item"><div class="resource-icon icon-compliance">📊</div>Annual Compliance Training</li>
-            <li class="resource-item"><div class="resource-icon icon-compliance">🚨</div>Whistleblower Policy</li>
-            <li class="resource-item"><div class="resource-icon icon-compliance">📑</div>Regulatory Updates Q1 2026</li>
-            <li class="resource-item"><div class="resource-icon icon-compliance">✅</div>CFTC/NFA Compliance Checklist</li>
+            <li class="resource-item sp-doc" onclick="spOpenDoc('Compliance','Code of Conduct.pdf')"><div class="resource-icon icon-compliance">📋</div>Code of Conduct<span class="sp-doc-badge">SharePoint</span></li>
+            <li class="resource-item sp-doc" onclick="spOpenDoc('Compliance','Insider Trading Policy.pdf')"><div class="resource-icon icon-compliance">📊</div>Insider Trading Policy<span class="sp-doc-badge">SharePoint</span></li>
+            <li class="resource-item sp-doc" onclick="spOpenDoc('Compliance','AML Policy.pdf')"><div class="resource-icon icon-compliance">🔒</div>AML Policy<span class="sp-doc-badge">SharePoint</span></li>
+            <li class="resource-item sp-doc" onclick="spOpenDoc('Compliance','Data Retention Policy.pdf')"><div class="resource-icon icon-compliance">📑</div>Data Retention Policy<span class="sp-doc-badge">SharePoint</span></li>
+            <li class="resource-item sp-doc" onclick="spOpenDoc('Compliance','CFTC NFA Compliance Checklist.pdf')"><div class="resource-icon icon-compliance">✅</div>CFTC/NFA Compliance Checklist<span class="sp-doc-badge">SharePoint</span></li>
           </ul>
         </div>
       </div>
@@ -2199,15 +2232,11 @@
     </div>
     <div class="dept-content-grid">
       <div class="card">
-        <div class="card-header"><h3 style="font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;">Marketing Resources</h3></div>
+        <div class="card-header"><h3 style="font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;">Marketing Documents</h3></div>
         <div class="card-body">
           <ul class="resource-list">
-            <li class="resource-item"><div class="resource-icon icon-marketing">🎨</div>Brand Guidelines</li>
-            <li class="resource-item"><div class="resource-icon icon-marketing">📸</div>Logo & Asset Library</li>
-            <li class="resource-item"><div class="resource-icon icon-marketing">📧</div>Email Templates</li>
-            <li class="resource-item"><div class="resource-icon icon-marketing">📊</div>Campaign Calendar Q1 2026</li>
-            <li class="resource-item"><div class="resource-icon icon-marketing">📱</div>Social Media Playbook</li>
-            <li class="resource-item"><div class="resource-icon icon-marketing">🖊️</div>Content Style Guide</li>
+            <li class="resource-item sp-doc" onclick="spOpenDoc('Marketing','Brand Guidelines.pdf')"><div class="resource-icon icon-marketing">🎨</div>Brand Guidelines<span class="sp-doc-badge">SharePoint</span></li>
+            <li class="resource-item sp-doc" onclick="spOpenDoc('Marketing','Logo Assets.zip')"><div class="resource-icon icon-marketing">📸</div>Logo Assets<span class="sp-doc-badge">SharePoint</span></li>
           </ul>
         </div>
       </div>
@@ -2256,15 +2285,14 @@
     <div class="it-subcontent active" id="it-overview">
       <div class="dept-content-grid">
         <div class="card">
-          <div class="card-header"><h3 style="font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;">IT Resources</h3></div>
+          <div class="card-header"><h3 style="font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;">IT Documents</h3></div>
           <div class="card-body">
             <ul class="resource-list">
-              <li class="resource-item"><div class="resource-icon icon-it">💻</div>Software Request Form</li>
-              <li class="resource-item"><div class="resource-icon icon-it">🔑</div>Password Reset Guide</li>
-              <li class="resource-item"><div class="resource-icon icon-it">📶</div>VPN Setup Instructions</li>
-              <li class="resource-item"><div class="resource-icon icon-it">🖨️</div>Printer Setup Guide</li>
+              <li class="resource-item sp-doc" onclick="spOpenDoc('IT','Acceptable Use Policy.pdf')"><div class="resource-icon icon-it">📋</div>Acceptable Use Policy<span class="sp-doc-badge">SharePoint</span></li>
+              <li class="resource-item sp-doc" onclick="spOpenDoc('IT','Password Policy.pdf')"><div class="resource-icon icon-it">🔑</div>Password Policy<span class="sp-doc-badge">SharePoint</span></li>
+              <li class="resource-item sp-doc" onclick="spOpenDoc('IT','VPN Setup Guide.pdf')"><div class="resource-icon icon-it">📶</div>VPN Setup Guide<span class="sp-doc-badge">SharePoint</span></li>
               <li class="resource-item"><div class="resource-icon icon-it">🛡️</div>Cybersecurity Best Practices</li>
-              <li class="resource-item"><div class="resource-icon icon-it">📱</div>Device Policy & BYOD</li>
+              <li class="resource-item"><div class="resource-icon icon-it">🖨️</div>Printer Setup Guide</li>
             </ul>
           </div>
         </div>
@@ -2681,15 +2709,12 @@
     </div>
     <div class="dept-content-grid">
       <div class="card">
-        <div class="card-header"><h3 style="font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;">Legal Resources</h3></div>
+        <div class="card-header"><h3 style="font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;">Legal Documents</h3></div>
         <div class="card-body">
           <ul class="resource-list">
-            <li class="resource-item"><div class="resource-icon icon-legal">📜</div>Contract Templates</li>
-            <li class="resource-item"><div class="resource-icon icon-legal">✍️</div>NDA Template</li>
-            <li class="resource-item"><div class="resource-icon icon-legal">🏛️</div>Intellectual Property Policy</li>
-            <li class="resource-item"><div class="resource-icon icon-legal">📑</div>Vendor Agreement Checklist</li>
-            <li class="resource-item"><div class="resource-icon icon-legal">⚖️</div>Dispute Resolution Process</li>
-            <li class="resource-item"><div class="resource-icon icon-legal">🔐</div>Confidentiality Guidelines</li>
+            <li class="resource-item sp-doc" onclick="spOpenDoc('Legal','NDA Template.docx')"><div class="resource-icon icon-legal">✍️</div>NDA Template<span class="sp-doc-badge">SharePoint</span></li>
+            <li class="resource-item sp-doc" onclick="spOpenDoc('Legal','Vendor Agreement Template.docx')"><div class="resource-icon icon-legal">📑</div>Vendor Agreement Template<span class="sp-doc-badge">SharePoint</span></li>
+            <li class="resource-item sp-doc" onclick="spOpenDoc('Legal','Privacy Policy.pdf')"><div class="resource-icon icon-legal">🔐</div>Privacy Policy<span class="sp-doc-badge">SharePoint</span></li>
           </ul>
         </div>
       </div>
@@ -5197,6 +5222,74 @@ function spParseSiteUrl(url) {
     }
     return { hostname, sitePath };
   } catch { return null; }
+}
+
+// Open a document from SharePoint by folder and filename
+async function spOpenDoc(folder, filename) {
+  const cfg = getSpConfig();
+
+  // If not signed in, prompt to sign in first
+  if (!msalInstance || !spAccount) {
+    if (!cfg.clientId || !cfg.tenantId || !cfg.siteUrl) {
+      alert('SharePoint is not configured yet. Go to Settings (⚙) to enter your Client ID, Tenant ID, and SharePoint Site URL.');
+      openSettings();
+      return;
+    }
+    // Try to init and sign in
+    if (!msalInstance && !initMsal()) {
+      openSettings();
+      return;
+    }
+    try {
+      const loginResponse = await msalInstance.loginPopup({
+        scopes: ['Sites.Read.All', 'Files.Read.All'],
+        prompt: 'select_account'
+      });
+      spAccount = loginResponse.account;
+    } catch (err) {
+      console.error('Sign-in error:', err);
+      return;
+    }
+  }
+
+  // Show loading state on the clicked item
+  const clickedItem = event?.target?.closest('.sp-doc');
+  if (clickedItem) clickedItem.classList.add('loading');
+
+  try {
+    const parsed = spParseSiteUrl(cfg.siteUrl);
+    if (!parsed) throw new Error('Invalid SharePoint URL');
+
+    // Get site ID
+    const siteData = await spGraphGet('/sites/' + parsed.hostname + ':' + parsed.sitePath);
+    const siteId = siteData.id;
+
+    // Get default drive
+    const driveData = await spGraphGet('/sites/' + siteId + '/drive');
+    const driveId = driveData.id;
+
+    // Navigate to the file: /drives/{driveId}/root:/{folder}/{filename}
+    const filePath = encodeURIComponent(folder) + '/' + encodeURIComponent(filename);
+    const fileData = await spGraphGet('/drives/' + driveId + '/root:/' + filePath);
+
+    if (fileData && fileData.webUrl) {
+      // Open in SharePoint/Office Online
+      window.open(fileData.webUrl, '_blank');
+    } else {
+      alert('File not found: ' + folder + '/' + filename);
+    }
+  } catch (err) {
+    console.error('Error opening document:', err);
+    // Fallback: try to construct a direct URL
+    if (cfg.siteUrl) {
+      const directUrl = cfg.siteUrl.replace(/\/$/, '') + '/Shared%20Documents/' + encodeURIComponent(folder) + '/' + encodeURIComponent(filename);
+      window.open(directUrl, '_blank');
+    } else {
+      alert('Unable to open document. Make sure SharePoint is configured in Settings.');
+    }
+  } finally {
+    if (clickedItem) clickedItem.classList.remove('loading');
+  }
 }
 
 async function spLoadRoot() {
