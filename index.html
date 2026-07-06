@@ -4877,31 +4877,88 @@ async function calFetchEvents() {
   const startStr = startDate.toISOString();
   const endStr = endDate.toISOString();
 
+  // Show loading state
+  const listEl = document.getElementById('calEventList');
+  listEl.innerHTML = '<div style="padding:1.5rem;text-align:center;color:var(--text-muted);font-size:0.85rem;"><span class="spinner" style="width:14px;height:14px;border-width:1.5px;display:inline-block;vertical-align:middle;margin-right:0.5rem;"></span> Fetching calendar events...</div>';
+
   try {
-    const data = await spGraphGet(
-      `/users/${CAL_SHARED_MAILBOX}/calendarView?startDateTime=${startStr}&endDateTime=${endStr}&$top=200&$orderby=start/dateTime&$select=subject,start,end,isAllDay,location,organizer,showAs,categories`
+    // Check if we have a valid token first
+    const token = await spGetToken();
+    if (!token) {
+      // Token expired and popup was blocked/cancelled — need to re-auth
+      console.warn('Calendar: no valid token, need to re-authenticate');
+      document.getElementById('calAuth').style.display = '';
+      document.getElementById('calView').style.display = 'none';
+      return;
+    }
+
+    // Fetch with explicit headers to avoid caching
+    const resp = await fetch(
+      `https://graph.microsoft.com/v1.0/users/${CAL_SHARED_MAILBOX}/calendarView?startDateTime=${startStr}&endDateTime=${endStr}&$top=200&$orderby=start/dateTime&$select=subject,start,end,isAllDay,location,organizer,showAs,categories`,
+      {
+        headers: {
+          'Authorization': 'Bearer ' + token,
+          'Accept': 'application/json',
+          'Cache-Control': 'no-cache',
+          'Prefer': 'outlook.timezone="Eastern Standard Time"'
+        }
+      }
     );
 
+    if (!resp.ok) {
+      const errText = await resp.text();
+      console.error('Calendar API error:', resp.status, errText);
+      if (resp.status === 401 || resp.status === 403) {
+        // Token invalid — re-auth
+        document.getElementById('calAuth').style.display = '';
+        document.getElementById('calView').style.display = 'none';
+        spAccount = null;
+        return;
+      }
+      throw new Error('Graph API ' + resp.status);
+    }
+
+    const data = await resp.json();
+
     if (data && data.value) {
-      calEvents = data.value.map(ev => ({
-        id: ev.id,
-        subject: ev.subject || '(No title)',
-        start: new Date(ev.start.dateTime + 'Z'),
-        end: new Date(ev.end.dateTime + 'Z'),
-        isAllDay: ev.isAllDay,
-        location: ev.location?.displayName || '',
-        organizer: ev.organizer?.emailAddress?.name || '',
-        showAs: ev.showAs,
-        categories: ev.categories || [],
-        type: calClassifyEvent(ev.subject),
-      }));
-      console.log(`Calendar: loaded ${calEvents.length} events`);
+      calEvents = data.value.map(ev => {
+        let startDt, endDt;
+
+        if (ev.isAllDay) {
+          // All-day events: parse date only to avoid timezone shift
+          const sp = ev.start.dateTime.split('T')[0].split('-');
+          const ep = ev.end.dateTime.split('T')[0].split('-');
+          startDt = new Date(+sp[0], +sp[1] - 1, +sp[2]);
+          endDt = new Date(+ep[0], +ep[1] - 1, +ep[2]);
+        } else {
+          // Timed events: use the dateTime as-is (Prefer header returns Eastern)
+          startDt = new Date(ev.start.dateTime);
+          endDt = new Date(ev.end.dateTime);
+        }
+
+        return {
+          id: ev.id,
+          subject: ev.subject || '(No title)',
+          start: startDt,
+          end: endDt,
+          isAllDay: ev.isAllDay,
+          location: ev.location?.displayName || '',
+          organizer: ev.organizer?.emailAddress?.name || '',
+          showAs: ev.showAs,
+          categories: ev.categories || [],
+          type: calClassifyEvent(ev.subject),
+        };
+      });
+      console.log(`Calendar: loaded ${calEvents.length} events for ${startStr.split('T')[0]} to ${endStr.split('T')[0]}`);
     } else {
       calEvents = [];
+      console.log('Calendar: no events returned');
     }
   } catch (err) {
     console.error('Calendar fetch error:', err);
     calEvents = [];
+    listEl.innerHTML = '<div style="padding:1.5rem;text-align:center;color:var(--danger);font-size:0.85rem;">Failed to load calendar. <a href="#" onclick="calRefresh();return false;" style="color:var(--accent-primary);">Try again</a></div>';
+    return;
   }
 
   calRenderMonth();
