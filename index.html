@@ -4899,8 +4899,7 @@ async function calFetchEvents() {
         headers: {
           'Authorization': 'Bearer ' + token,
           'Accept': 'application/json',
-          'Cache-Control': 'no-cache',
-          'Prefer': 'outlook.timezone="Eastern Standard Time"'
+          'Cache-Control': 'no-cache'
         }
       }
     );
@@ -4939,9 +4938,9 @@ async function calFetchEvents() {
           startDt = new Date(+sp[0], +sp[1] - 1, +sp[2]);
           endDt = new Date(+ep[0], +ep[1] - 1, +ep[2]);
         } else {
-          // Timed events: use the dateTime as-is (Prefer header returns Eastern)
-          startDt = new Date(ev.start.dateTime);
-          endDt = new Date(ev.end.dateTime);
+          // Timed events: append Z to parse as UTC
+          startDt = new Date(ev.start.dateTime + 'Z');
+          endDt = new Date(ev.end.dateTime + 'Z');
         }
 
         return {
