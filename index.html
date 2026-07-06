@@ -4920,6 +4920,14 @@ async function calFetchEvents() {
 
     const data = await resp.json();
 
+    // Debug: log raw event data to help diagnose date issues
+    if (data && data.value) {
+      console.log('Calendar RAW events from API:');
+      data.value.slice(0, 5).forEach(ev => {
+        console.log(`  "${ev.subject}" | allDay=${ev.isAllDay} | start=${ev.start.dateTime} (${ev.start.timeZone}) | end=${ev.end.dateTime} (${ev.end.timeZone})`);
+      });
+    }
+
     if (data && data.value) {
       calEvents = data.value.map(ev => {
         let startDt, endDt;
