@@ -9,11 +9,11 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.3.0/exceljs.min.js"></script>
 <style>
   :root {
-    --bg-primary: #0A0A0F;
+    --bg-primary: #080E17;
     --bg-white: #16161F;
     --bg-dark: #0A0A0F;
-    --accent-primary: #C9A96E;
-    --accent-secondary: #C9A96E;
+    --accent-primary: #688898;
+    --accent-secondary: #82A3B3;
     --accent-warm: #D4B97E;
     --text-primary: #E8E4DF;
     --text-secondary: #9A968F;
@@ -21,11 +21,11 @@
     --border-light: rgba(255,255,255,0.06);
     --border-medium: rgba(255,255,255,0.10);
     --success: #5AAA7C;
-    --warning: #C9A96E;
+    --warning: #E6A84D;
     --danger: #C45B5B;
     --dept-hr: #8B7BB5;
     --dept-compliance: #5B8FB9;
-    --dept-marketing: #C9A96E;
+    --dept-marketing: #688898;
     --dept-it: #5AAA7C;
     --dept-legal: #B5697E;
     --shadow-sm: 0 1px 4px rgba(0,0,0,0.3);
@@ -56,7 +56,7 @@
     --bg-primary: #F5F3EF;
     --bg-white: #FFFFFF;
     --bg-dark: #F5F3EF;
-    --accent-primary: #A8863A;
+    --accent-primary: #4A6F7F;
     --accent-secondary: #A8863A;
     --accent-warm: #C49B4E;
     --text-primary: #1A1A2E;
@@ -78,8 +78,8 @@
   }
 
   body.light-mode .top-bar {
-    background: #1A1A2E;
-    border-bottom-color: rgba(255,255,255,0.08);
+    background: #082850;
+    border-bottom-color: rgba(104,136,152,0.2);
   }
 
   body.light-mode .main-nav {
@@ -268,14 +268,14 @@
   }
   .theme-toggle:hover {
     border-color: rgba(201,169,110,0.25);
-    color: #C9A96E;
+    color: #688898;
   }
   body.light-mode .theme-toggle {
     border-color: rgba(255,255,255,0.15);
     color: rgba(255,255,255,0.5);
   }
   body.light-mode .theme-toggle:hover {
-    color: #C9A96E;
+    color: #688898;
     border-color: rgba(201,169,110,0.3);
   }
 
@@ -290,8 +290,8 @@
 
   /* ─── TOP BAR ─── */
   .top-bar {
-    background: var(--bg-dark);
-    border-bottom: 1px solid rgba(255,255,255,0.06);
+    background: #082850;
+    border-bottom: 1px solid rgba(104,136,152,0.2);
     color: white;
     padding: 0 2.5rem;
     height: 64px;
@@ -571,7 +571,7 @@
     font-weight: 600;
     text-transform: uppercase;
     background: rgba(201,169,110,0.1);
-    color: #C9A96E;
+    color: #688898;
     border: 1px solid rgba(201,169,110,0.25);
     padding: 0.2rem 0.6rem;
     border-radius: 20px;
@@ -583,7 +583,7 @@
 
   .live-dot {
     width: 5px; height: 5px;
-    background: #C9A96E;
+    background: #688898;
     border-radius: 50%;
     animation: pulse 1.5s infinite;
   }
@@ -1985,17 +1985,10 @@
 <header class="top-bar">
   <div class="top-bar-left">
     <div style="display:flex;align-items:center;gap:0.85rem;">
-      <svg viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:36px;height:36px;">
-        <path d="M8 10L19 28L30 10" stroke="#C9A96E" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M11 10L19 24L27 10" stroke="#C9A96E" stroke-width="0.8" fill="none" opacity="0.3" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-      <div style="line-height:1;">
-        <div style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.25rem;letter-spacing:0.18em;color:#fff;text-transform:uppercase;">Valent</div>
-        <div style="font-size:0.58rem;font-weight:400;letter-spacing:0.22em;color:#C9A96E;text-transform:uppercase;margin-top:2px;">Asset Management</div>
-      </div>
+      <img src="data:image/jpeg;base64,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" alt="Valent Asset Management" style="height:36px;border-radius:4px;background:#fff;padding:3px 6px;" />
     </div>
     <div style="width:1px;height:28px;background:rgba(255,255,255,0.1);margin:0 0.75rem;"></div>
-    <span style="font-size:0.68rem;font-weight:400;letter-spacing:0.15em;color:#5E5B56;text-transform:uppercase;">Intranet</span>
+    <span style="font-size:0.68rem;font-weight:400;letter-spacing:0.15em;color:#688898;text-transform:uppercase;">Intranet</span>
   </div>
   <div class="top-bar-right">
     <div class="search-bar">
@@ -2064,7 +2057,7 @@
   <!-- ── DASHBOARD ── -->
   <div class="tab-content active" id="tab-dashboard">
     <div class="dashboard-hero">
-      <div style="font-size:0.62rem;font-weight:500;letter-spacing:0.3em;text-transform:uppercase;color:#C9A96E;margin-bottom:0.75rem;display:flex;align-items:center;gap:0.6rem;"><span style="display:inline-block;width:20px;height:1px;background:#C9A96E;"></span>Valent Asset Management LLC</div>
+      <div style="font-size:0.62rem;font-weight:500;letter-spacing:0.3em;text-transform:uppercase;color:#688898;margin-bottom:0.75rem;display:flex;align-items:center;gap:0.6rem;"><span style="display:inline-block;width:20px;height:1px;background:#688898;"></span>Valent Asset Management LLC</div>
       <h1 id="heroGreeting">Good morning</h1>
       <p>Your internal hub for resources, collaboration, and support — empowering the renewables revolution from the inside.</p>
     </div>
@@ -2131,7 +2124,7 @@
   <!-- ── HR ── -->
   <div class="tab-content" id="tab-hr">
     <div class="dept-header bg-hr" style="border:1px solid rgba(255,255,255,0.06);">
-      <div style="width:30px;height:1.5px;background:#C9A96E;margin-bottom:1rem;position:relative;z-index:1;"></div>
+      <div style="width:30px;height:1.5px;background:#688898;margin-bottom:1rem;position:relative;z-index:1;"></div>
       <h2>Human Resources</h2>
       <p>Benefits, onboarding, policies, and employee support</p>
     </div>
@@ -2181,7 +2174,7 @@
   <!-- ── COMPLIANCE ── -->
   <div class="tab-content" id="tab-compliance">
     <div class="dept-header bg-compliance" style="border:1px solid rgba(255,255,255,0.06);">
-      <div style="width:30px;height:1.5px;background:#C9A96E;margin-bottom:1rem;position:relative;z-index:1;"></div>
+      <div style="width:30px;height:1.5px;background:#688898;margin-bottom:1rem;position:relative;z-index:1;"></div>
       <h2>Compliance</h2>
       <p>Regulatory requirements, auditing, and risk management</p>
     </div>
@@ -2226,7 +2219,7 @@
   <!-- ── MARKETING ── -->
   <div class="tab-content" id="tab-marketing">
     <div class="dept-header bg-marketing" style="border:1px solid rgba(255,255,255,0.06);">
-      <div style="width:30px;height:1.5px;background:#C9A96E;margin-bottom:1rem;position:relative;z-index:1;"></div>
+      <div style="width:30px;height:1.5px;background:#688898;margin-bottom:1rem;position:relative;z-index:1;"></div>
       <h2>Marketing</h2>
       <p>Brand assets, campaign resources, and creative requests</p>
     </div>
@@ -2268,7 +2261,7 @@
   <!-- ── IT ── -->
   <div class="tab-content" id="tab-it">
     <div class="dept-header bg-it" style="border:1px solid rgba(255,255,255,0.06);">
-      <div style="width:30px;height:1.5px;background:#C9A96E;margin-bottom:1rem;position:relative;z-index:1;"></div>
+      <div style="width:30px;height:1.5px;background:#688898;margin-bottom:1rem;position:relative;z-index:1;"></div>
       <h2>Information Technology</h2>
       <p>Tech support, software requests, device management, and IT services</p>
     </div>
@@ -2628,7 +2621,7 @@
   <!-- ── CALENDAR ── -->
   <div class="tab-content" id="tab-calendar">
     <div class="dept-header bg-compliance" style="border:1px solid rgba(255,255,255,0.06);">
-      <div style="width:30px;height:1.5px;background:#C9A96E;margin-bottom:1rem;position:relative;z-index:1;"></div>
+      <div style="width:30px;height:1.5px;background:#688898;margin-bottom:1rem;position:relative;z-index:1;"></div>
       <h2>Company Calendar</h2>
       <p>Employee vacations, company events & time off</p>
     </div>
@@ -2666,7 +2659,7 @@
       <!-- Legend -->
       <div style="display:flex;gap:1rem;margin-bottom:1rem;flex-wrap:wrap;">
         <div style="display:flex;align-items:center;gap:0.35rem;font-size:0.75rem;color:var(--text-secondary);"><span style="width:10px;height:10px;border-radius:2px;background:#5B8FB9;display:inline-block;"></span> Vacation / PTO</div>
-        <div style="display:flex;align-items:center;gap:0.35rem;font-size:0.75rem;color:var(--text-secondary);"><span style="width:10px;height:10px;border-radius:2px;background:#C9A96E;display:inline-block;"></span> Company Event</div>
+        <div style="display:flex;align-items:center;gap:0.35rem;font-size:0.75rem;color:var(--text-secondary);"><span style="width:10px;height:10px;border-radius:2px;background:#E6A84D;display:inline-block;"></span> Company Event</div>
         <div style="display:flex;align-items:center;gap:0.35rem;font-size:0.75rem;color:var(--text-secondary);"><span style="width:10px;height:10px;border-radius:2px;background:#5AAA7C;display:inline-block;"></span> Holiday</div>
         <div style="display:flex;align-items:center;gap:0.35rem;font-size:0.75rem;color:var(--text-secondary);"><span style="width:10px;height:10px;border-radius:2px;background:#AE78D6;display:inline-block;"></span> Other</div>
       </div>
@@ -2703,7 +2696,7 @@
   <!-- ── LEGAL ── -->
   <div class="tab-content" id="tab-legal">
     <div class="dept-header bg-legal" style="border:1px solid rgba(255,255,255,0.06);">
-      <div style="width:30px;height:1.5px;background:#C9A96E;margin-bottom:1rem;position:relative;z-index:1;"></div>
+      <div style="width:30px;height:1.5px;background:#688898;margin-bottom:1rem;position:relative;z-index:1;"></div>
       <h2>Legal</h2>
       <p>Contracts, policies, and legal guidance</p>
     </div>
@@ -5057,7 +5050,7 @@ function calRenderEventList() {
   }
 
   list.innerHTML = upcoming.map(ev => {
-    const dotColor = ev.type === 'vacation' ? '#5B8FB9' : ev.type === 'company' ? '#C9A96E' : ev.type === 'holiday' ? '#5AAA7C' : '#AE78D6';
+    const dotColor = ev.type === 'vacation' ? '#5B8FB9' : ev.type === 'company' ? '#E6A84D' : ev.type === 'holiday' ? '#5AAA7C' : '#AE78D6';
 
     let dateStr;
     if (ev.isAllDay) {
